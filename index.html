@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Sarson &amp; Swaad — Punjabi Restaurant</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-logo">
+        <img src="./assets/logo.png" alt="Restaurant Logo" height="80">
+      </div>
+      <div class="loading-spinner">
+        <div class="spinner-border text-white" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+      <p class="loading-text">Preparing your experience...</p>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg bg-white/75 sticky-top border-bottom fade-in">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">
+        <img src="./assets/logo.png" alt="Tiger Mahal Logo" height="60" class="logo-hover">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link nav-link-hover" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-hover" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-hover" href="#reservations">Reservations</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-hover" href="#feedback">Feedback</a></li>
+        </ul>
+        <a href="#reservations" class="btn btn-success ms-lg-3 btn-pulse">Book a Table</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero position-relative text-white fade-in-up">
+    <div class="overlay position-absolute top-0 start-0 end-0 bottom-0"></div>
+    <div class="container position-relative py-5">
+      <div class="row align-items-center py-5">
+        <div class="col-lg-6">
+          <div class="text-start">
+            <span class="badge bg-pink text-dark mb-3">Open today · 11:00–23:00</span>
+            <h1 class="display-5 fw-bold hero-title">Seasonal plates, bold flavors, warm hospitality.</h1>
+            <p class="lead mt-3 hero-subtitle">Browse our menu, discover services, drop feedback, or reserve your table—all in one place.</p>
+            <div class="d-flex gap-2 mt-3 hero-buttons justify-content-start">
+              <a href="#menu" class="btn btn-light text-dark btn-hover-lift hero-btn"><i class="bi bi-egg-fried me-1"></i> Explore Menu</a>
+              <a href="#reservations" class="btn btn-success btn-hover-lift hero-btn"><i class="bi bi-calendar-event me-1"></i> Reserve</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <section id="menu" class="py-5">
+    <div class="container">
+      <div class="d-flex flex-wrap align-items-end gap-3 mb-4 section-header">
+        <div>
+          <h2 class="fw-bold mb-1">Punjabi Menu</h2>
+          <p class="text-secondary mb-0">From pind classics to tandoor signatures.</p>
+        </div>
+        <div class="ms-auto d-flex gap-2 flex-wrap align-items-center">
+          <div class="btn-group" role="group" aria-label="Category filter">
+            <button class="btn btn-outline-success active" data-cat="all">All</button>
+            <button class="btn btn-outline-success" data-cat="Appetisers">Appetisers</button>
+            <button class="btn btn-outline-success" data-cat="Mains">Mains</button>
+            <button class="btn btn-outline-success" data-cat="Breads">Breads</button>
+            <button class="btn btn-outline-success" data-cat="Desserts">Desserts</button>
+            <button class="btn btn-outline-success" data-cat="Beverages">Beverages</button>
+            <button class="btn btn-outline-success" data-cat="Specials">Specials</button>
+          </div>
+          <div class="form-check form-switch ms-2">
+            <input class="form-check-input" type="checkbox" role="switch" id="vegOnly">
+            <label class="form-check-label" for="vegOnly">Veg only</label>
+          </div>
+          <div class="input-group" style="max-width:260px">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input id="menuSearch" type="search" class="form-control" placeholder="Search dishes…" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Loading Indicator -->
+      <div id="menuLoading" class="text-center py-4" style="display: none;">
+        <div class="spinner-border text-success" role="status">
+          <span class="visually-hidden">Loading menu...</span>
+        </div>
+        <p class="mt-2 text-muted">Loading delicious dishes...</p>
+      </div>
+
+      <div id="menuGrid" class="row g-4"></div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-4 section-header">
+        <h2 class="fw-bold">Services</h2>
+        <p class="text-secondary mb-0">Reservations, delivery, and special experiences—made simple.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4 service-card">
+          <div class="card h-100 shadow-soft card-hover">
+            <div class="card-body p-4">
+              <div class="service-icon mb-3 icon-bounce"><i class="bi bi-calendar2-check"></i></div>
+              <h5 class="card-title">Table Reservations</h5>
+              <p class="card-text">Real-time availability and instant confirmation with email summary.</p>
+              <a href="#reservations" class="btn btn-outline-success btn-hover-lift">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 service-card">
+          <div class="card h-100 shadow-soft card-hover">
+            <div class="card-body p-4">
+              <div class="service-icon mb-3 icon-bounce"><i class="bi bi-bicycle"></i></div>
+              <h5 class="card-title">Live Tandoor Catering</h5>
+              <p class="card-text">On‑site tandoor for weddings, sangeet & corporate events—paneer tikka to patiala kebabs.</p>
+              <button class="btn btn-outline-success btn-hover-lift" data-bs-toggle="modal" data-bs-target="#eventsModal">Get a Quote</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 service-card">
+          <div class="card h-100 shadow-soft card-hover">
+            <div class="card-body p-4">
+              <div class="service-icon mb-3 icon-bounce"><i class="bi bi-stars"></i></div>
+              <h5 class="card-title">Bulk Orders & Party Trays</h5>
+              <p class="card-text">Family packs of dal makhani, butter chicken, breads & desserts. Perfect for house parties.</p>
+              <a href="#reservations" class="btn btn-outline-success btn-hover-lift">Plan Pickup</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATIONS -->
+  <section id="reservations" class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-6 form-slide-in">
+          <div class="p-4 rounded-3 form-card h-100">
+            <h3 class="fw-bold mb-3">Book a Table</h3>
+            <form id="reservationForm" class="row g-3" novalidate>
+              <div class="col-md-6">
+                <label class="form-label required" for="resName">Name</label>
+                <input id="resName" class="form-control form-input-focus" type="text" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label required" for="resEmail">Email</label>
+                <input id="resEmail" class="form-control form-input-focus" type="email" required>
+                <div class="invalid-feedback">Please provide a valid email.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label required" for="resDate">Date</label>
+                <input id="resDate" class="form-control form-input-focus" type="date" required>
+                <div class="invalid-feedback">Select a date.</div>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label required" for="resTime">Time</label>
+                <input id="resTime" class="form-control form-input-focus" type="time" required>
+                <div class="invalid-feedback">Choose a time.</div>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label required" for="resGuests">Guests</label>
+                <input id="resGuests" class="form-control form-input-focus" type="number" min="1" max="12" value="2" required>
+                <div class="invalid-feedback">1–12 guests only.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="resNotes">Notes (optional)</label>
+                <textarea id="resNotes" class="form-control form-input-focus" rows="2" placeholder="Allergies, occasions, seating…"></textarea>
+              </div>
+              <div class="col-12 d-grid d-sm-flex gap-2">
+                <button class="btn btn-success btn-submit-loading" type="submit">
+                  <span class="btn-text"><i class="bi bi-check2-circle me-1"></i>Confirm Booking</span>
+                  <span class="btn-spinner" style="display: none;">
+                    <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                    Processing...
+                  </span>
+                </button>
+                <button class="btn btn-outline-secondary" type="reset">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-6 info-slide-in">
+          <div class="p-4 rounded-3 h-100 brand-gradient text-white shadow-soft">
+            <h4 class="fw-bold">Hours & Location</h4>
+            <p class="mb-1"><i class="bi bi-clock me-1"></i> Mon–Sun: 11:00 – 23:00</p>
+            <p class="mb-3"><i class="bi bi-geo-alt me-1"></i> 21 Riverside Walk, Bengaluru</p>
+            <div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+              <iframe title="map" src="https://www.openstreetmap.org/export/embed.html?bbox=77.55%2C12.93%2C77.62%2C12.99&layer=mapnik" loading="lazy"></iframe>
+            </div>
+            <ul class="mt-3 small list-unstyled mb-0">
+              <li><i class="bi bi-telephone me-1"></i> +91-80000 00000</li>
+              <li><i class="bi bi-envelope me-1"></i> hello@nomnom.example</li>
+              <li><i class="bi bi-instagram me-1"></i> @nomnom.restaurant</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback" class="py-5 bg-light">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-6 form-slide-in">
+          <div class="p-4 rounded-3 form-card h-100">
+            <h3 class="fw-bold mb-3">Feedback</h3>
+            <form id="feedbackForm" class="row g-3" novalidate>
+              <div class="col-md-6">
+                <label class="form-label required" for="fbName">Name</label>
+                <input id="fbName" class="form-control form-input-focus" type="text" required>
+                <div class="invalid-feedback">Let us know who you are.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label required" for="fbEmail">Email</label>
+                <input id="fbEmail" class="form-control form-input-focus" type="email" required>
+                <div class="invalid-feedback">Enter a valid email.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label required" for="fbMessage">Message</label>
+                <textarea id="fbMessage" class="form-control form-input-focus" rows="3" required placeholder="Tell us what you loved or what we can improve."></textarea>
+                <div class="invalid-feedback">Please add your message.</div>
+              </div>
+              <div class="col-12">
+                <span class="form-label required d-block mb-1">Rating</span>
+                <div class="rating" aria-label="Rate from 1 to 5">
+                  <i class="bi bi-star star-hover" data-rate="1" role="button" aria-label="1 star"></i>
+                  <i class="bi bi-star star-hover" data-rate="2" role="button" aria-label="2 stars"></i>
+                  <i class="bi bi-star star-hover" data-rate="3" role="button" aria-label="3 stars"></i>
+                  <i class="bi bi-star star-hover" data-rate="4" role="button" aria-label="4 stars"></i>
+                  <i class="bi bi-star star-hover" data-rate="5" role="button" aria-label="5 stars"></i>
+                </div>
+                <input type="hidden" id="fbRating" required />
+                <div class="invalid-feedback d-block" id="ratingInvalid" style="display:none">Please select a rating.</div>
+              </div>
+              <div class="col-12 d-grid d-sm-flex gap-2">
+                <button class="btn btn-success btn-submit-loading" type="submit">
+                  <span class="btn-text"><i class="bi bi-send me-1"></i>Submit</span>
+                  <span class="btn-spinner" style="display: none;">
+                    <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                    Submitting...
+                  </span>
+                </button>
+                <button class="btn btn-outline-secondary" type="reset">Reset</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-6 reviews-slide-in">
+          <div class="p-4 rounded-3 h-100 border bg-white">
+            <h4 class="fw-bold">Recent Reviews</h4>
+            <div id="reviewsList" class="mt-3 small"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: EVENTS -->
+  <div class="modal fade" id="eventsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Private Events</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Our mezzanine fits up to 24 guests. Custom menus and wine pairings available. Tell us your date and theme—we'll craft the rest.</p>
+        </div>
+        <div class="modal-footer">
+          <a href="#reservations" class="btn btn-success" data-bs-dismiss="modal">Request a Date</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080">
+    <div id="appToast" class="toast align-items-center text-bg-success border-0 toast-slide-in" role="status" aria-live="polite">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg">Saved!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-4 border-top">
+    <div class="container d-flex justify-content-between align-items-center">
+      <p class="mb-0 small">©️ <span id="year"></span> NomNom. All rights reserved.</p>
+      <a href="#home" class="btn btn-sm btn-outline-secondary btn-hover-lift"><i class="bi bi-arrow-up"></i> Top</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
